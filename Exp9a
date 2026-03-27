@@ -1,0 +1,54 @@
+<html>
+<head>
+<script>
+function factorial() {
+let num = parseInt(document.getElementById("number").value);
+let fact = 1;
+for (let i = 1; i <= num; i++) {
+fact *= i;
+}
+alert("Factorial: " + fact);
+}
+function fibonacci() {
+let num = parseInt(document.getElementById("number").value);
+let fib = [0, 1];
+for (let i = 2; i < num; i++) {
+fib[i] = fib[i - 1] + fib[i - 2];
+}
+alert("Fibonacci Series: " + fib.slice(0, num).join(", "));
+}
+function primeNumbers() {
+let num = parseInt(document.getElementById("number").value);
+let primes = [];
+for (let i = 2; i <= num; i++) {
+let isPrime = true;
+for (let j = 2; j < i; j++) {
+if (i % j === 0) {
+isPrime = false;
+break;
+}
+}
+if (isPrime) primes.push(i);
+}
+alert("Prime Numbers: " + primes.join(", "));
+}
+function isPalindrome() {
+let str = document.getElementById("number").value;
+let reversedStr = str.split("").reverse().join("");
+if (str === reversedStr) {
+alert("Yes, it's a Palindrome!");
+} else {
+alert("No, it's not a Palindrome.");
+}
+}
+</script>
+</head>
+<body>
+<h2>Number Operations</h2>
+<input type="text" id="number" placeholder="Enter a number">
+<button onclick="factorial()">Factorial</button>
+<button onclick="fibonacci()">Fibonacci</button>
+<button onclick="primeNumbers()">Prime Numbers</button>
+<button onclick="isPalindrome()">Palindrome</button>
+</body>
+</html>
